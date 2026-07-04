@@ -1,0 +1,38 @@
+.milestone-board {
+  padding: 20px;
+}
+
+.milestone-card {
+  background: #fff;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.milestone-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.milestone-header h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.milestone-status {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: white;
+}
+
+.status-pending { background: #f39c12; }
+.status-in_progress { background: #3498db; }
+.status-completed { background: #27ae60; }
+
+.milestone-due {
+  font-size: 13px;
+  color: #777;
+}

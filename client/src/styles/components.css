@@ -1,0 +1,95 @@
+/* Panels / Cards */
+.card{
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.card-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.card-title{ font-weight:700; }
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor:pointer; text-decoration:none;
+  transition: transform .02s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background:var(--brand-600); color:#fff; }
+.btn-primary:hover{ background:var(--brand-700); }
+.btn-secondary{ background:#fff; color:var(--text); border-color:var(--ring); }
+.btn-ghost{ background:transparent; color:var(--text); }
+.btn-danger{ background:var(--danger); color:#fff; }
+.btn-success{ background:var(--success); color:#fff; }
+
+/* Inputs */
+.input, .select, .textarea{
+  width:100%;
+  border:1px solid var(--ring);
+  background:#fff;
+  border-radius:10px;
+  padding:10px 12px;
+  color:var(--text);
+}
+.textarea{ min-height: 110px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus{
+  outline:2px solid var(--brand-600);
+  outline-offset:1px;
+  border-color: var(--brand-600);
+}
+
+/* Grid helpers */
+.grid{ display:grid; gap:16px; }
+.grid-2{ grid-template-columns: repeat(2, 1fr); }
+.grid-3{ grid-template-columns: repeat(3, 1fr); }
+.grid-4{ grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px){
+  .grid-4{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px){
+  .grid-2, .grid-3, .grid-4{ grid-template-columns: 1fr; }
+}
+
+/* Page shell */
+.page { display:flex; flex-direction:column; gap:16px; }
+.page-header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.page-title{ font-size: 24px; font-weight: 800; }
+
+/* Chips / tags */
+.chip{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 10px; border-radius: 999px;
+  background: #eef2ff; color:#312e81; font-weight:600; font-size:12px;
+}
+.badge{ padding:4px 8px; border-radius:8px; font-weight:700; font-size:12px; }
+.badge.green{ background:#dcfce7; color:#166534; }
+.badge.blue{ background:#e0e7ff; color:#3730a3; }
+.badge.gray{ background:#f3f4f6; color:#374151; }
+
+/* Table (simple) */
+.table{ width:100%; border-collapse: collapse; }
+.table th, .table td{ padding:10px 12px; border-bottom:1px solid var(--ring); }
+.table th{ text-align:left; color:var(--muted); font-weight:700; }
+
+/* Empty state */
+.empty{
+  text-align:center; padding:40px 20px;
+  background: var(--panel);
+  border:1px solid var(--ring);
+  border-radius: var(--radius);
+}
+
+/* Avatar */
+.avatar{
+  width:36px; height:36px; border-radius:10px; overflow:hidden;
+  display:grid; place-items:center; background:#1e293b; color:#fff; font-weight:800;
+}
+.avatar img{ width:100%; height:100%; object-fit:cover; }

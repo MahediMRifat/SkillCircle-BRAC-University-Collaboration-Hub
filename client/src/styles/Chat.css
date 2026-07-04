@@ -1,0 +1,119 @@
+/* styles/Chat.css */
+:root {
+  --color-primary: #4e85eb;
+  --color-primary-hover: #3a75e0;
+  --color-accent: #6a11cb;
+  --color-accent-hover: #5a0db4;
+  --color-danger: #e74c3c;
+  --color-danger-hover: #c0392b;
+  --color-text: #333;
+  --color-text-light: #666;
+  --color-border: #e1e5e9;
+  --color-bg-light: #f8f9fa;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(to right, #92c7ed, #cce3de);
+  padding: 20px;
+}
+
+.chat-box {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  overflow-y: auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 15px;
+  transition: var(--transition);
+}
+
+.chat-box:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.chat-message {
+  margin: 10px 0;
+  display: flex;
+}
+
+.chat-message.user {
+  justify-content: flex-end;
+}
+
+.chat-message-content {
+  max-width: 70%;
+  padding: 12px 18px;
+  border-radius: 15px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+}
+
+.chat-message.user .chat-message-content {
+  background: var(--color-primary);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.chat-message.bot .chat-message-content {
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  border-bottom-left-radius: 5px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 12px 15px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.chat-input input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-input button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.chat-input button:hover,
+.chat-input button:focus {
+  background: var(--color-primary-hover);
+  outline: 2px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chat-message-content {
+    max-width: 85%;
+  }
+}

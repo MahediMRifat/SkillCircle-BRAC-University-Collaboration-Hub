@@ -1,0 +1,97 @@
+/* styles/Leaderboard.css */
+:root {
+  --brand-start: #4e85eb;
+  --brand-end: #6a11cb;
+  --brand-hover: #5a0db4;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.leaderboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+  padding: 40px 20px;
+}
+
+.leaderboard-header {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.leaderboard-header h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--brand-end);
+}
+
+.leaderboard-header p {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+}
+
+.empty-state {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.leaderboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 15px;
+}
+
+.leaderboard-item {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rank-badge {
+  background: var(--brand-start);
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.user-meta {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: var(--color-muted);
+}
