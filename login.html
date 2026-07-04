@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - SkillCircle</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #92c7ed, #cce3de);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .heading-container {
+      margin-bottom: 30px;
+      max-width: 90%;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: #333;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .motto {
+      font-size: 16px;
+      color: #6a11cb;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .login-container {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 350px;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .login-container:hover {
+      transform: translateY(-15px);
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 14px;
+      margin-top: 12px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 6px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 16px;
+      background-color: #f7f9fc;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #6a11cb;
+      background-color: #ffffff;
+      outline: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #4e85eb, #6a11cb);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #6a11cb, #4e85eb);
+      transform: scale(1.05);
+    }
+
+    .forgot-password {
+      display: block;
+      margin-top: 12px;
+      color: #6a11cb;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .signup-link {
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .signup-link a {
+      color: #2575fc;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #ccc;
+    }
+
+    .divider::before {
+      margin-right: 10px;
+    }
+
+    .divider::after {
+      margin-left: 10px;
+    }
+
+    .divider span {
+      font-size: 14px;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    .google-login {
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 400px) {
+      .login-container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .motto {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Heading -->
+  <div class="heading-container">
+    <h2>Welcome To SkillCircle</h2>
+    <p class="motto">Where your passion meets collaboration, and ideas come to life!</p>
+  </div>
+
+  <!-- Login Form Box -->
+  <div class="login-container">
+    <!-- Email/Password Form -->
+    <form action="/login" method="post">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Email Address" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" required>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider"><span>or continue with</span></div>
+
+    <!-- Google Login Button -->
+    <div class="google-login">
+      <div id="g_id_onload"
+           data-client_id="YOUR_GOOGLE_CLIENT_ID"
+           data-context="signin"
+           data-ux_mode="popup"
+           data-login_uri="https://your-backend.com/google-login"
+           data-auto_prompt="false">
+      </div>
+
+      <div class="g_id_signin"
+           data-type="standard"
+           data-shape="rectangular"
+           data-theme="outline"
+           data-text="continue_with"
+           data-size="large"
+           data-logo_alignment="left">
+      </div>
+    </div>
+
+    <!-- Extra Links -->
+    <a href="#" class="forgot-password">Forgot your password?</a>
+    <div class="signup-link">
+      <p>Don't have an account? <a href="#">Sign up</a></p>
+    </div>
+  </div>
+
+</body>
+</html>
